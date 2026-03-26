@@ -49,14 +49,14 @@ describe("hello-anchor", () => {
         provider.wallet.publicKey.toBuffer(),
       ],
       program.programId
-    ); // được tính từ user(wallet) và program id, cộng thêm seed "account".
-    // tính xong vô init là tạo account
+    ); // calculate from user(wallet) và program id, and plus with seed "account".
+    // calculate done, go into init() -> this is create accout
 
     // init
     await program.methods.initialize()
       .accounts({
         // myAccount: account.publicKey,
-        // myAccount, // co the truyen hoac ko, ko truyen thi no tu suy ra
+        // myAccount, // can pass this param or not, if not pass, this can auto find
         user: provider.wallet.publicKey,
       })
       // .signers([account])
@@ -134,12 +134,12 @@ describe("hello-anchor", () => {
 
 /*
 
-theo flow:
-Test tạo new account
-Gọi instruction setValue(10)
+follow flow:
+Test create new account
+Call instruction setValue(10)
 Rust tạo my_account
-Rust ghi:
+Rust note:
 account.value = 10
-Test fetch lại account đó
-In ra 10
+Test fetch again this account
+print 10
 */
